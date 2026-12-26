@@ -1,4 +1,4 @@
-# GMA Consulting — API (Laravel 11)
+# GMA Consulting — API (Laravel 12)
 
 REST JSON API for the GMA Consulting website and admin panel, under `/api/v1`.
 Frontend: [gma-consulting](https://github.com/alihumdard/gma-consulting).
