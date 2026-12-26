@@ -12,7 +12,7 @@ php artisan key:generate
 # create the MySQL database `gma_consulting`, then:
 php artisan migrate --seed       # set ADMIN_EMAIL / ADMIN_PASSWORD first
 php artisan storage:link
-php artisan serve --port=8020
+php artisan serve --port=8710
 ```
 
 ## Endpoints so far
