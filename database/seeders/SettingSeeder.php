@@ -5,7 +5,10 @@ namespace Database\Seeders;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
 
-/** Default settings, taken from the mockups. The admin edits them under /admin/settings. */
+/**
+ * Default settings. Contact details are the client's real ones (architecture doc, "Client details for settings");
+ * the rest comes from the mockups. The admin edits them under /admin/settings.
+ */
 class SettingSeeder extends Seeder
 {
     public function run(): void
@@ -13,10 +16,6 @@ class SettingSeeder extends Seeder
         $defaults = [
             'site_name' => 'GMA Consulting',
             'tagline' => ['fr' => 'Créons l’étincelle', 'en' => 'Let’s create the spark'],
-            'phones' => ['+227 20 00 00 00'],
-            'emails' => ['contact@gmaconsulting.com'],
-            'address' => ['fr' => 'Niamey, Niger', 'en' => 'Niamey, Niger'],
-            'whatsapp_number' => '22720000000',
             'map_embed' => null,
             'social_links' => [
                 'facebook' => null,
@@ -36,6 +35,18 @@ class SettingSeeder extends Seeder
             'ga4_id' => null,
             'notification_email' => env('GMA_NOTIFICATION_EMAIL'),
         ];
+
+        // Real client contact details: always written, so they replace the mockup placeholders.
+        $contact = [
+            'phones' => ['+227 96 61 74 08', '+227 98 96 70 42'],
+            'emails' => ['infogmaconsulting@gmail.com'],
+            'address' => ['fr' => 'Quartier RYAD, Niamey, Niger', 'en' => 'Quartier RYAD, Niamey, Niger'],
+            'whatsapp_number' => '22796617408',
+        ];
+
+        foreach ($contact as $key => $value) {
+            Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+        }
 
         foreach ($defaults as $key => $value) {
             Setting::firstOrCreate(['key' => $key], ['value' => $value]);
